@@ -37,11 +37,11 @@
 .al-k strong { color: #f5f1e8; font-weight: 500; }
 .al-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
 .al-back {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.22em; text-transform: uppercase;
   color: rgba(245, 241, 232, 0.85); text-decoration: none; min-height: 2.75rem; display: inline-flex; align-items: center;
 }
 .al-quiet {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.22em; text-transform: uppercase;
   color: rgba(245, 241, 232, 0.85); text-decoration: none; min-height: 2.75rem; display: inline-flex; align-items: center;
 }
 .al-quiet:hover, .al-quiet:focus-visible { color: #FFD700; text-decoration: underline; }
@@ -50,7 +50,7 @@
 .al-back:focus-visible { outline: 2px solid #FFD700; outline-offset: 3px; }
 
 .al-listing { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 0 0 2.75rem; padding-top: 1.25rem; border-top: 1px solid rgba(212, 175, 55, 0.5); }
-.al-listing-k { display: inline-flex; align-items: center; min-height: 2.75rem; line-height: 1; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: #D4AF37; }
+.al-listing-k { display: inline-flex; align-items: center; min-height: 2.75rem; line-height: 1; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.22em; text-transform: uppercase; color: #D4AF37; }
 @media (max-width: 30rem) {
   .al-band { padding: 1rem 1rem 0.85rem; gap: 0.75rem; }
   .al-year { font-size: 2.2rem; }
