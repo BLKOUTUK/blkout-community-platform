@@ -173,7 +173,7 @@
 .db-leap {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%;
   margin-top: 1.75rem; min-height: 3.25rem; padding: 0.9rem 1.25rem; border: 0; background: #D4AF37; color: #0a0a14;
-  font-family: 'Work Sans', system-ui, sans-serif; font-weight: 800; font-size: 1.05rem; text-transform: uppercase;
+  font-family: 'Work Sans', system-ui, sans-serif; font-weight: 900; font-size: 1.05rem; text-transform: uppercase;
   letter-spacing: 0.04em; text-align: left; cursor: pointer;
 }
 .db-leap-tag { white-space: nowrap; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 500; font-size: 0.75rem; letter-spacing: 0.22em; }

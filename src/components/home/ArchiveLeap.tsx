@@ -59,7 +59,7 @@ export const LEAP_LABEL = REMEMBERS ? "Take me somewhere I've not been" : 'Take 
 export const LEAP_INVITE = REMEMBERS
   ? "Or take me somewhere I've not been: a piece from the archive"
   : 'Or take me somewhere in the archive';
-const NEW_ROUND = "You've opened every piece in this browser. Starting again";
+const NEW_ROUND = "You've opened every piece in this browser. Starting again.";
 
 /** Resolves only if navigation could not happen; rejects with a message to show. */
 export async function leapToArchive(currentSlug?: string) {
@@ -67,9 +67,9 @@ export async function leapToArchive(currentSlug?: string) {
   try {
     pool = await archivePool();
   } catch {
-    throw new Error('The archive is resting. Try again in a moment.');
+    throw new Error("The archive couldn't be reached. Try again in a moment.");
   }
-  if (pool.length === 0) throw new Error('The archive is resting. Try again in a moment.');
+  if (pool.length === 0) throw new Error('The archive has no pieces to leap to yet.');
   const others = pool.filter((p) => p.slug !== currentSlug);
   if (others.length === 0) throw new Error('This is the only piece in the archive for now.');
   const seen = new Set(readSeen());
@@ -139,7 +139,7 @@ export function LeapBanner({ slug, publishedAt }: { slug: string; publishedAt?: 
   return (
     <div className="al-band" role="note">
       <div className="al-where">
-        <p className="al-k">{newRound ? NEW_ROUND : 'You leapt into the archive'}</p>
+        <p className="al-k">You leapt into the archive</p>
         {year ? <p className="al-year"><span className="al-from">from</span> {year}</p> : null}
       </div>
       <div className="al-actions">
