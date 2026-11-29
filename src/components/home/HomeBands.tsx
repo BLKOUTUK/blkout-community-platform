@@ -5,28 +5,31 @@ import './HomeBands.css';
  * Two homepage bands (29 Nov 2026, replacing the rotating quotes and the
  * pastel "where to go next" circles).
  *
- * NewsTicker: a tickertape of BLKOUT News, community-ranked (sortBy=interest),
- * read-only GET with open CORS. Renders nothing if the feed is empty or fails.
+ * NewsTicker: a tickertape of this month's newsletter stories (Rob, 29 Nov 2026), read from
+ * /ticker.json, which each newsletter edition refreshes. Items past their 'until' date drop off.
+ * Renders nothing if the file is empty or fails.
  * Pauses on hover/focus; static and scrollable under prefers-reduced-motion.
  */
 
-const NEWS_API = 'https://news.blkoutuk.com/api/news?sortBy=interest&limit=12';
+const TICKER_URL = '/ticker.json';
 
-type Story = { id: string; title: string; source_name?: string | null };
+type Story = { title: string; label?: string; href: string; until?: string };
 
 export function NewsTicker() {
   const [stories, setStories] = useState<Story[]>([]);
+  const [editionUrl, setEditionUrl] = useState('https://comms.blkoutuk.com');
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     let live = true;
-    fetch(NEWS_API)
+    fetch(TICKER_URL, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        const list = d?.data?.articles;
-        if (live && Array.isArray(list)) {
-          setStories(list.filter((s: Story) => s?.id && s?.title).slice(0, 12));
-        }
+        const today = new Date().toISOString().slice(0, 10);
+        const list = Array.isArray(d?.items) ? d.items : [];
+        if (!live) return;
+        if (typeof d?.edition_url === 'string') setEditionUrl(d.edition_url);
+        setStories(list.filter((s: Story) => s?.title && s?.href && (!s.until || s.until >= today)).slice(0, 12));
       })
       .catch(() => {});
     return () => {
@@ -38,25 +41,25 @@ export function NewsTicker() {
 
   const items = (copy: boolean) =>
     stories.map((s) => (
-      <li key={(copy ? 'b-' : 'a-') + s.id} className="nt-item">
+      <li key={(copy ? 'b-' : 'a-') + s.href} className="nt-item">
         <a
-          href={`https://news.blkoutuk.com/article/${s.id}`}
+          href={s.href}
           tabIndex={copy ? -1 : undefined}
           onFocus={(e) => e.currentTarget.scrollIntoView({ inline: 'nearest', block: 'nearest' })}
         >
           {s.title}
         </a>
-        {s.source_name ? <span className="nt-src">— {s.source_name}</span> : null}
+        {s.label ? <span className="nt-src">— {s.label}</span> : null}
       </li>
     ));
 
   return (
-    <section className={paused ? 'nt nt--paused' : 'nt'} aria-label="Latest from BLKOUT News">
-      <a className="nt-label" href="https://news.blkoutuk.com">
-        <span className="nt-label-b">BLKOUT&nbsp;</span>News
+    <section className={paused ? 'nt nt--paused' : 'nt'} aria-label="This month from BLKOUT">
+      <a className="nt-label" href={editionUrl}>
+        <span className="nt-label-b">This&nbsp;</span>Month
       </a>
       <div className="nt-viewport">
-        <div className="nt-track" style={{ ['--nt-dur' as string]: `${stories.length * 7}s` }}>
+        <div className="nt-track" style={{ ['--nt-dur' as string]: `${Math.max(stories.length, 4) * 8}s` }}>
           <ul>{items(false)}</ul>
           <ul aria-hidden="true">{items(true)}</ul>
         </div>

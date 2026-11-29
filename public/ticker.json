@@ -1,0 +1,13 @@
+{
+  "edition": "November 2026",
+  "edition_url": "https://comms.blkoutuk.com/november2026-newsletter.html",
+  "note": "Homepage tickertape. Refresh with each newsletter edition (blkout-newsletter skill). Items past their 'until' date drop off by themselves.",
+  "items": [
+    { "title": "You're invited: BLKOUT's first AGM, Wednesday 25 November", "label": "AGM", "href": "https://commons.blkoutuk.com/agm", "until": "2026-11-25" },
+    { "title": "What We Pass Along: five short films, five Mondays, to 14 December", "label": "Voices", "href": "https://voices.blkoutuk.com/videos", "until": "2026-12-14" },
+    { "title": "Save the date: Joseph Beam Day, Monday 28 December, the day membership opens", "label": "Beam Day", "href": "https://commons.blkoutuk.com/set-a-place", "until": "2026-12-28" },
+    { "title": "BLKOUT's Year One, in our directors' own words", "label": "Year One", "href": "https://blkoutuk.com/year-one" },
+    { "title": "What's in your sky? Two minutes, stars only, no names", "label": "Constellations", "href": "https://commons.blkoutuk.com/sky.html" },
+    { "title": "BLKOUTHUB: members only, no algorithm, no spectators", "label": "BLKOUTHUB", "href": "https://blkouthub.com/invitation?code=BE862C" }
+  ]
+}
