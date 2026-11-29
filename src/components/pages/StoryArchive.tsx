@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Search, ArrowLeft, BookOpen, Clock, User, Calendar } from 'lucide-react';
 import VideoHero from '@/components/ui/VideoHero';
 import { storyArchiveAPI, Story } from '@/services/story-archive-api';
+import { LeapBanner, LeapButton, markSeen } from '@/components/home/ArchiveLeap';
 
 interface StoryArchiveProps {
   initialSlug?: string;
@@ -116,6 +117,10 @@ const StoryArchive: React.FC<StoryArchiveProps> = ({ initialSlug }) => {
   };
 
   // Full story view
+  useEffect(() => {
+    if (selectedStory?.slug) markSeen(selectedStory.slug);
+  }, [selectedStory?.slug]);
+
   if (selectedStory) {
     return (
       <div className="min-h-screen bg-liberation-black-power">
@@ -134,6 +139,10 @@ const StoryArchive: React.FC<StoryArchiveProps> = ({ initialSlug }) => {
 
         {/* Story Content */}
         <article className="max-w-4xl mx-auto px-4 md:px-8 py-12">
+          {/* Arrived by "Take me somewhere I've not been" (29 Nov 2026) */}
+          {new URLSearchParams(window.location.search).get('leap') === '1' && selectedStory.slug ? (
+            <LeapBanner slug={selectedStory.slug} publishedAt={selectedStory.publishedAt} />
+          ) : null}
           {/* Story Meta */}
           <div className="mb-8">
             {selectedStory.category && (
@@ -305,6 +314,10 @@ const StoryArchive: React.FC<StoryArchiveProps> = ({ initialSlug }) => {
 
       {/* Search and Filters */}
       <section className="max-w-6xl mx-auto px-4 md:px-8 py-8">
+        <div className="al-listing">
+          <p>Not sure where to start?</p>
+          <LeapButton variant="button" />
+        </div>
         <div className="bg-black/50 backdrop-blur-sm rounded-sharp p-6 border border-liberation-pride-purple-deep/30">
           {/* Search Bar */}
           <form onSubmit={handleSearch} className="mb-6">

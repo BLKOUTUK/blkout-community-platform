@@ -1,0 +1,38 @@
+/* Archive leap (29 Nov 2026): DESIGN.md tokens — obsidian, cream, gold at rest / #FFD700 hover. */
+.al-link {
+  margin-top: 1rem; padding: 0.6rem 0; min-height: 2.75rem; border: 0; background: transparent; cursor: pointer;
+  font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 1.15rem; color: #f5f1e8; text-align: left;
+  text-decoration: underline; text-decoration-color: rgba(212, 175, 55, 0.6); text-underline-offset: 4px;
+}
+.al-link:hover, .al-link:focus-visible { color: #FFD700; text-decoration-color: #FFD700; }
+.al-link:focus-visible { outline: 2px solid #FFD700; outline-offset: 3px; }
+.al-link:disabled { opacity: 0.6; cursor: progress; }
+
+.al-btn {
+  min-height: 2.75rem; padding: 0.7rem 1.25rem; border: 0; background: #D4AF37; color: #0a0a14; cursor: pointer;
+  font-family: 'Work Sans', system-ui, sans-serif; font-weight: 800; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.al-btn:hover { background: #FFD700; }
+.al-btn:focus-visible { outline: 2px solid #f5f1e8; outline-offset: 3px; }
+.al-btn:disabled { opacity: 0.7; cursor: progress; }
+
+.al-band {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem;
+  margin: 0 0 2.5rem; padding: 1.1rem 1.25rem; background: #0a0a14;
+  border-top: 1px solid #D4AF37; border-bottom: 1px solid #D4AF37;
+}
+.al-k {
+  margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.22em; text-transform: uppercase; color: #D4AF37;
+}
+.al-k strong { color: #f5f1e8; font-weight: 500; }
+.al-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.al-back {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: #f5f1e8; text-decoration: none; min-height: 2.75rem; display: inline-flex; align-items: center;
+}
+.al-back:hover, .al-back:focus-visible { color: #FFD700; text-decoration: underline; }
+.al-back:focus-visible { outline: 2px solid #FFD700; outline-offset: 3px; }
+
+.al-listing { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 0 0 1.5rem; }
+.al-listing p { margin: 0; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 1.1rem; color: rgba(245, 241, 232, 0.85); }
