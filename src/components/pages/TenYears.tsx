@@ -376,7 +376,7 @@ export default function TenYears({ onNavigate }: TenYearsProps) {
       </section>
 
       {/* ---------- close ---------- */}
-      <footer className="relative">
+      <section className="relative">
         <div className="mx-auto max-w-5xl pl-16 pr-6 sm:pl-28 py-20">
           <p className="text-xs uppercase tracking-[0.22em]" style={{ color: GOLD, fontFamily: MONO }}>
             The archive
@@ -411,7 +411,7 @@ export default function TenYears({ onNavigate }: TenYearsProps) {
             BLKOUT community archive, 2017–2023.
           </p>
         </div>
-      </footer>
+      </section>
     </div>
   );
 }

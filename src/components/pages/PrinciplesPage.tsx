@@ -470,7 +470,7 @@ export default function PrinciplesPage({ onNavigate }: PrinciplesPageProps) {
       ))}
 
       {/* Close */}
-      <footer className="py-16 text-center">
+      <section className="py-16 text-center">
         <p className="text-2xl md:text-3xl italic mb-8" style={{ fontFamily: SERIF, color: GOLD }}>
           If these are yours too, this is your society.
         </p>
@@ -490,7 +490,7 @@ export default function PrinciplesPage({ onNavigate }: PrinciplesPageProps) {
             About BLKOUT
           </button>
         </div>
-      </footer>
+      </section>
     </article>
   );
 }

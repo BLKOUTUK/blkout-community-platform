@@ -292,13 +292,6 @@ export default function GbpParisInterestPage({ onNavigate }: GbpParisInterestPag
           </p>
         </section>
 
-        <footer className="border-t border-liberation-neutral-800 py-8 text-liberation-neutral-500 text-sm flex justify-between flex-wrap items-center gap-4">
-          <span className="inline-flex items-center gap-4">
-            <img width={300} height={300} src="/Branding and logos/blkoutlogo_wht_transparent.png" alt="BLKOUT" className="h-8 w-auto opacity-60" />
-            BLKOUT CBS · Black queer men in the UK building infrastructure we own.
-          </span>
-          <span className="font-mono">blkoutuk.com</span>
-        </footer>
       </div>
     </main>
   );

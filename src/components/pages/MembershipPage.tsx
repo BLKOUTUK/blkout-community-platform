@@ -415,10 +415,6 @@ export default function MembershipPage() {
         </section>
 
         {/* Foot hairline */}
-        <footer className="border-t border-liberation-neutral-800 py-8 text-liberation-neutral-500 text-sm flex justify-between flex-wrap gap-4">
-          <span>BLKOUT CBS · Black queer men in the UK building infrastructure we own.</span>
-          <span className="font-mono">blkoutuk.com</span>
-        </footer>
       </div>
     </main>
   );

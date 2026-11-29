@@ -302,13 +302,6 @@ export default function ApparelRangePage({ range, onNavigate }: ApparelRangePage
         </section>
 
         {/* FOOT */}
-        <footer className="border-t border-liberation-neutral-800 py-8 text-liberation-neutral-500 text-sm flex justify-between flex-wrap items-center gap-4">
-          <span className="inline-flex items-center gap-4">
-            <img width={300} height={300} src="/images/blkout-logo-white.png" alt="BLKOUT" className="h-8 w-auto opacity-60" />
-            BLKOUT CBS · Black queer men in the UK building infrastructure we own.
-          </span>
-          <span className="font-mono">blkoutuk.com</span>
-        </footer>
       </div>
     </main>
   );
