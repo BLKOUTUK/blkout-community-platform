@@ -122,10 +122,11 @@ const StoryArchive: React.FC<StoryArchiveProps> = ({ initialSlug }) => {
   }, [selectedStory?.slug]);
 
   if (selectedStory) {
+    const arrivedByLeap = new URLSearchParams(window.location.search).get('leap') === '1';
     return (
       <div className="min-h-screen bg-liberation-black-power">
-        {/* Story Header */}
-        <header className="border-b border-liberation-sovereignty-gold/20 bg-black/50 backdrop-blur-sm sticky top-0 z-50">
+        {/* Story Header (hidden on a leap: the leap band carries the exits) */}
+        {!arrivedByLeap && <header className="border-b border-liberation-sovereignty-gold/20 bg-black/50 backdrop-blur-sm sticky top-0 z-50">
           <div className="max-w-4xl mx-auto px-4 md:px-8 py-4">
             <button
               onClick={() => setSelectedStory(null)}
@@ -135,12 +136,12 @@ const StoryArchive: React.FC<StoryArchiveProps> = ({ initialSlug }) => {
               Back to Archive
             </button>
           </div>
-        </header>
+        </header>}
 
         {/* Story Content */}
         <article className="max-w-4xl mx-auto px-4 md:px-8 py-12">
           {/* Arrived by "Take me somewhere I've not been" (29 Nov 2026) */}
-          {new URLSearchParams(window.location.search).get('leap') === '1' && selectedStory.slug ? (
+          {arrivedByLeap && selectedStory.slug ? (
             <LeapBanner slug={selectedStory.slug} publishedAt={selectedStory.publishedAt} />
           ) : null}
           {/* Story Meta */}
@@ -315,8 +316,8 @@ const StoryArchive: React.FC<StoryArchiveProps> = ({ initialSlug }) => {
       {/* Search and Filters */}
       <section className="max-w-6xl mx-auto px-4 md:px-8 py-8">
         <div className="al-listing">
-          <p>Not sure where to start?</p>
-          <LeapButton variant="button" />
+          <span className="al-listing-k">Not sure where to start?</span>
+          <LeapButton variant="outline" />
         </div>
         <div className="bg-black/50 backdrop-blur-sm rounded-sharp p-6 border border-liberation-pride-purple-deep/30">
           {/* Search Bar */}

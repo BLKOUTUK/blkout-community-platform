@@ -43,60 +43,96 @@ async function archivePool(): Promise<Piece[]> {
   return cache;
 }
 
-export async function leapToArchive(currentSlug?: string) {
-  const pool = await archivePool();
-  if (pool.length === 0) throw new Error('archive empty');
-  const seen = new Set(readSeen());
-  if (currentSlug) seen.add(currentSlug);
-  let options = pool.filter((p) => !seen.has(p.slug));
-  if (options.length === 0) {
-    // Seen everything: start the round again, but never land on the current piece.
-    try { window.localStorage.removeItem(SEEN_KEY); } catch { /* ignore */ }
-    options = pool.filter((p) => p.slug !== currentSlug);
+function storageWorks(): boolean {
+  try {
+    const k = '__blkout_leap_test';
+    window.localStorage.setItem(k, '1');
+    window.localStorage.removeItem(k);
+    return true;
+  } catch {
+    return false;
   }
-  const pick = options[Math.floor(Math.random() * options.length)];
-  window.location.href = `/stories/${encodeURIComponent(pick.slug)}?leap=1`;
 }
 
-export function LeapButton({ variant = 'link', label = "Take me somewhere I've not been" }: { variant?: 'link' | 'button'; label?: string }) {
-  const [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle');
-  const go = () => {
+export const LEAP_LABEL = storageWorks() ? "Take me somewhere I've not been" : 'Take me somewhere in the archive';
+
+/** Resolves only if navigation could not happen; rejects with a message to show. */
+export async function leapToArchive(currentSlug?: string) {
+  let pool: Piece[];
+  try {
+    pool = await archivePool();
+  } catch {
+    throw new Error('The archive is resting. Try again in a moment.');
+  }
+  const others = pool.filter((p) => p.slug !== currentSlug);
+  if (others.length === 0) throw new Error('This is the only piece in the archive for now.');
+  const seen = new Set(readSeen());
+  let options = others.filter((p) => !seen.has(p.slug));
+  let round = '';
+  if (options.length === 0) {
+    // Seen everything in this browser: start a new round and say so on landing.
+    try { window.localStorage.removeItem(SEEN_KEY); } catch { /* ignore */ }
+    options = others;
+    round = '&round=new';
+  }
+  const pick = options[Math.floor(Math.random() * options.length)];
+  window.location.href = `/stories/${encodeURIComponent(pick.slug)}?leap=1${round}`;
+}
+
+type LeapState = 'idle' | 'busy' | 'failed';
+
+function useLeap() {
+  const [state, setState] = useState<LeapState>('idle');
+  const [message, setMessage] = useState('');
+  const run = (currentSlug?: string) => {
+    if (state === 'busy') return;
     setState('busy');
-    leapToArchive().catch(() => setState('failed'));
+    setMessage('Finding a piece…');
+    if (currentSlug) markSeen(currentSlug);
+    leapToArchive(currentSlug).catch((e: Error) => {
+      setState('failed');
+      setMessage(e.message);
+    });
   };
+  return { state, message, run };
+}
+
+export function LeapButton({ variant = 'link', label = LEAP_LABEL }: { variant?: 'link' | 'button' | 'outline'; label?: string }) {
+  const { state, message, run } = useLeap();
+  const cls = variant === 'button' ? 'al-btn' : variant === 'outline' ? 'al-btn al-btn--outline' : 'al-link';
   return (
-    <button type="button" className={variant === 'button' ? 'al-btn' : 'al-link'} onClick={go} disabled={state === 'busy'}>
-      {state === 'failed' ? 'The archive is resting. Try again in a moment' : label}
-      <span aria-hidden="true"> →</span>
-    </button>
+    <span className="al-wrap">
+      <button type="button" className={cls} onClick={() => run()} aria-disabled={state === 'busy'} aria-busy={state === 'busy'}>
+        {label}
+        <span className="al-arrow" aria-hidden="true"> →</span>
+      </button>
+      <span className="al-status" role="status" aria-live="polite">{message}</span>
+    </span>
   );
 }
 
 /** Band shown above an archive piece reached by a leap. */
 export function LeapBanner({ slug, publishedAt }: { slug: string; publishedAt?: string }) {
-  const [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle');
+  const { state, message, run } = useLeap();
   const year = publishedAt ? String(publishedAt).slice(0, 4) : '';
+  const newRound = new URLSearchParams(window.location.search).get('round') === 'new';
   return (
     <div className="al-band" role="note">
-      <p className="al-k">
-        You leapt into the archive{year ? <> · <strong>from {year}</strong></> : null}
-      </p>
+      <div className="al-where">
+        <p className="al-k">{newRound ? "You've read the whole archive here. Starting again" : 'You leapt into the archive'}</p>
+        {year ? <p className="al-year"><span className="al-from">from</span> {year}</p> : null}
+      </div>
       <div className="al-actions">
-        <button
-          type="button"
-          className="al-btn"
-          disabled={state === 'busy'}
-          onClick={() => {
-            setState('busy');
-            markSeen(slug);
-            leapToArchive(slug).catch(() => setState('failed'));
-          }}
-        >
-          {state === 'failed' ? 'Try again in a moment' : 'Leap again'} <span aria-hidden="true">→</span>
+        <button type="button" className="al-btn" onClick={() => run(slug)} aria-disabled={state === 'busy'} aria-busy={state === 'busy'}>
+          Leap again <span aria-hidden="true">→</span>
         </button>
         <a className="al-back" href="/">
-          Back to the board
+          <span aria-hidden="true">←&nbsp;</span>Back to the board
         </a>
+        <a className="al-quiet" href="/stories">
+          All stories
+        </a>
+        <span className="al-status" role="status" aria-live="polite">{message}</span>
       </div>
     </div>
   );
