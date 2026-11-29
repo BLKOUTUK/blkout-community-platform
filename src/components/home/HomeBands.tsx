@@ -64,8 +64,7 @@ export function NewsTicker() {
       <button
         type="button"
         className="nt-toggle"
-        aria-pressed={paused}
-        aria-label="Pause news ticker"
+        aria-label={paused ? 'Resume news ticker' : 'Pause news ticker'}
         onClick={() => setPaused((v) => !v)}
       >
         <span aria-hidden="true">{paused ? '▶' : '❚❚'}</span>
@@ -79,29 +78,43 @@ export function NewsTicker() {
  * website would flicker up ... another set would roll up, so there's a reason to be curious",
  * plus a "try a new destination" button that takes you somewhere from a curated list, quieter
  * pages included). Split-flap style; one row changes every 6s; pausable; still under reduced motion.
- * Every line is the destination's own wording.
+ * Every line is the destination's own wording (source noted per entry).
  */
 
 type Dest = { name: string; platform: string; line: string; tab?: string; href?: string; quiet?: boolean };
 
 const POOL: Dest[] = [
+  // Ten Years page subtitle
   { name: 'Ten Years', platform: 'Archive', line: 'ten years of revolutionary love', tab: 'ten-years' },
+  // Movement page
   { name: 'Movement', platform: 'The plan', line: 'a plan by us, for us', tab: 'movement' },
+  // Shop page headline
   { name: 'Shop', platform: 'Shop', line: 'wear it loud, bring it home', tab: 'shop' },
+  // Constellations page description
   { name: 'Constellations', platform: 'Commons', line: 'a mapping of who holds us', href: 'https://commons.blkoutuk.com/constellations.html', quiet: true },
-  { name: '12 Principles', platform: 'Society', line: 'twelve principles for action', tab: 'about/principles', quiet: true },
+  // Principles page headline
+  { name: '12 Principles', platform: 'Society', line: '12 principles for action', tab: 'about/principles', quiet: true },
+  // shared footer
   { name: "Ivor's Compass", platform: 'Heritage', line: "Ivor Cummings' story, made personal", href: 'https://compass.blkoutuk.com/', quiet: true },
+  // Journal page headline
   { name: 'The Journal', platform: 'In print', line: "Ivor's Compass. In print.", tab: 'shop/drops/compass-journal', quiet: true },
+  // Ten Years page, archive section
   { name: 'The Archive', platform: 'Stories', line: 'nearly three hundred pieces, written as it happened', tab: 'stories', quiet: true },
-  { name: 'Lambeth', platform: 'Local', line: 'one of fifteen borough doors', href: 'https://events.blkoutuk.com/lambeth/', quiet: true },
+  // door page descriptions
+  { name: 'Lambeth', platform: 'Local', line: 'Brixton, Clapham, Vauxhall, Streatham', href: 'https://events.blkoutuk.com/lambeth/', quiet: true },
+  // shared footer
   { name: 'BLKOUT Heroes', platform: 'Comic', line: 'an interactive Afrofuturist comic', href: 'https://oomf.blkoutuk.com/', quiet: true },
-  { name: 'Year One', platform: 'Report', line: 'our first annual report', href: '/year-one', quiet: true },
+  // shared footer
+  { name: 'Year One', platform: 'Report', line: 'our annual report', href: '/year-one', quiet: true },
+  // Mental health page
   { name: 'Mental Health', platform: 'Health', line: 'without community, there is no liberation', href: '/mental-health', quiet: true },
-  { name: 'Commons Kit', platform: 'Commons', line: 'test any tool against your values', href: 'https://commons.blkoutuk.com/kit.html', quiet: true },
-  { name: 'Birmingham', platform: 'Local', line: 'one of fifteen borough doors', href: 'https://events.blkoutuk.com/birmingham/', quiet: true },
-  { name: 'Our Board', platform: 'Society', line: 'the people on our board', href: '/our-board', quiet: true },
+  // Kit page description
+  { name: 'Commons Kit', platform: 'Commons', line: 'test any tool, partnership or platform', href: 'https://commons.blkoutuk.com/kit.html', quiet: true },
+  { name: 'Birmingham', platform: 'Local', line: 'Handsworth, Lozells, Digbeth, Balsall Heath', href: 'https://events.blkoutuk.com/birmingham/', quiet: true },
+  // shared footer (name shortened, as boards do)
   { name: 'Critical Freq.', platform: 'Research', line: 'research and campaigns', href: 'https://critical.blkoutuk.com/', quiet: true },
-  { name: 'Croydon', platform: 'Local', line: 'one of fifteen borough doors', href: 'https://events.blkoutuk.com/croydon/', quiet: true },
+  { name: 'Croydon', platform: 'Local', line: "what's here, what's beside us", href: 'https://events.blkoutuk.com/croydon/', quiet: true },
+  // shared footer
   { name: 'Voices', platform: 'Writing', line: 'essays and long reads', href: 'https://voices.blkoutuk.com/' },
 ];
 const FLAP_LEN = 14;
@@ -147,12 +160,13 @@ export function DepartureBoard({ onGo }: { onGo: (tab: string) => void }) {
   const [reduced] = useState(prefersReducedMotion);
   const [rows, setRows] = useState([0, 1, 2, 3]);
   const [paused, setPaused] = useState(false);
+  const [held, setHeld] = useState(false);
   const [now, setNow] = useState(() => new Date());
   const nextRef = useRef(4);
   const slotRef = useRef(0);
 
   useEffect(() => {
-    if (paused || reduced) return;
+    if (paused || held || reduced) return;
     const id = window.setInterval(() => {
       setRows((current) => {
         const copy = [...current];
@@ -165,7 +179,7 @@ export function DepartureBoard({ onGo }: { onGo: (tab: string) => void }) {
       });
     }, 6000);
     return () => window.clearInterval(id);
-  }, [paused, reduced]);
+  }, [paused, held, reduced]);
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 30000);
@@ -183,11 +197,21 @@ export function DepartureBoard({ onGo }: { onGo: (tab: string) => void }) {
   const clock = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
   return (
-    <section className="db" aria-labelledby="db-k">
+    <section
+      className="db"
+      aria-labelledby="db-k"
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
+      }}
+    >
       <div className="db-head">
-        <h2 id="db-k" className="db-k">
-          Where to go next <em>departures</em>
-        </h2>
+        <div className="db-titles">
+          <p className="db-k">Where to go next</p>
+          <h2 id="db-k" className="db-title">Departures</h2>
+        </div>
         <span className="db-clock" aria-hidden="true">
           {clock}
         </span>
@@ -195,8 +219,7 @@ export function DepartureBoard({ onGo }: { onGo: (tab: string) => void }) {
           <button
             type="button"
             className="db-pause"
-            aria-pressed={paused}
-            aria-label="Pause departure board"
+            aria-label={paused ? 'Resume departures' : 'Pause departures'}
             onClick={() => setPaused((v) => !v)}
           >
             <span aria-hidden="true">{paused ? '▶' : '❚❚'}</span>
@@ -229,7 +252,8 @@ export function DepartureBoard({ onGo }: { onGo: (tab: string) => void }) {
         })}
       </ul>
       <button type="button" className="db-leap" onClick={leap}>
-        Try a new destination <span aria-hidden="true">→</span>
+        <span>Try a new destination <span aria-hidden="true">→</span></span>
+        <span className="db-leap-tag" aria-hidden="true">Platform ?</span>
       </button>
     </section>
   );

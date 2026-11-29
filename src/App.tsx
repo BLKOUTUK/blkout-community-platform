@@ -358,7 +358,7 @@ export default function App() {
       </div>
 
       {/* BLKOUT News tickertape (29 Nov 2026, replacing the rotating quotes). */}
-      <div className="hb" style={{ marginTop: 0 }}>
+      <div className="hb" style={{ marginTop: 0, marginBottom: '-2rem' }}>
         <NewsTicker />
 
         {/* Where to go next: a departure board of destinations across the platform (29 Nov 2026,
