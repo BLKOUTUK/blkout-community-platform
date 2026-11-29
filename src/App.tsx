@@ -4,12 +4,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { DollarSign, Brain } from 'lucide-react';
-import {
-  cn,
-  culturalUtils,
-  traumaInformedUtils,
-  liberationColors
-} from '@/lib/liberation-utils';
 import AdminAuth, { checkAdminAuth } from '@/components/admin/AdminAuth';  // RE-ENABLED for launch
 import AdminDashboard from '@/components/admin/AdminDashboard';
 import AboutUs from '@/components/pages/AboutUs';
@@ -41,6 +35,7 @@ import CampaignDashboard from '@/components/pages/campaigns/CampaignDashboard';
 import CompliancePage from '@/components/pages/CompliancePage';
 import IntroHero from '@/components/home/IntroHero';
 import HomeStatement from '@/components/home/HomeStatement';
+import { NewsTicker, DepartureBoard } from '@/components/home/HomeBands';
 import { supabase } from '@/lib/supabase';
 
 // API Configuration - Working backend
@@ -58,24 +53,6 @@ const LIBERATION_API = import.meta.env.VITE_API_URL || '/api';
 type NavigationTab = 'liberation' | 'ten-years' | 'about/principles' | 'governance' | 'governance-proposals' | 'my-account' | 'finances' | 'about' | 'stories' | 'intro' | 'admin' | 'platform' | 'discover' | 'terms' | 'privacy' | 'health-dashboard' | 'movement' | 'shop' | 'shop/membership' | 'shop/apparel' | 'shop/apparel/blkout-proud' | 'shop/apparel/brother-to-brother' | 'shop/apparel/icons' | 'shop/drops/compass-journal' | 'board' | 'campaigns' | 'compliance' | 'gbp-paris';
 
 // Liberation Quotes Collection - Powerful voices from our community
-const LIBERATION_QUOTES = [
-  { quote: "NOT EVERYTHING THAT IS FACED CAN BE CHANGED, BUT NOTHING CAN BE CHANGED UNTIL IT IS FACED.", author: "JAMES BALDWIN" },
-  { quote: "THOSE WHO DO NOT SEE THEMSELVES REFLECTED IN NATIONAL HERITAGE ARE EXCLUDED FROM IT.", author: "STUART HALL" },
-  { quote: "YOUR SILENCE WILL NOT PROTECT YOU.", author: "AUDRE LORDE" },
-  { quote: "THE SOUL THAT IS WITHIN ME NO MAN CAN DEGRADE.", author: "FREDERICK DOUGLASS" },
-  { quote: "WE NEED, IN EVERY COMMUNITY, A GROUP OF ANGELIC TROUBLEMAKERS.", author: "BAYARD RUSTIN" },
-  { quote: "IF THEY DON'T GIVE YOU A SEAT AT THE TABLE, BRING A FOLDING CHAIR.", author: "SHIRLEY CHISHOLM" },
-  { quote: "CHANGE WILL NOT COME IF WE WAIT FOR SOME OTHER PERSON OR SOME OTHER TIME. WE ARE THE ONES WE'VE BEEN WAITING FOR.", author: "BARACK OBAMA" },
-  { quote: "YOU ARE YOUR BEST THING.", author: "TONI MORRISON" },
-  { quote: "NO PERSON IS YOUR FRIEND WHO DEMANDS YOUR SILENCE OR DENIES YOUR RIGHT TO GROW.", author: "ALICE WALKER" },
-  { quote: "HOLD FAST TO DREAMS, FOR IF DREAMS DIE, LIFE IS A BROKEN-WINGED BIRD THAT CANNOT FLY.", author: "LANGSTON HUGHES" },
-  { quote: "DO THE BEST YOU CAN UNTIL YOU KNOW BETTER. THEN WHEN YOU KNOW BETTER, DO BETTER.", author: "MAYA ANGELOU" },
-  { quote: "BLACK MEN LOVING BLACK MEN IS THE REVOLUTIONARY ACT.", author: "JOSEPH BEAM" },
-  { quote: "THERE IS POWER IN NAMING YOURSELF, IN PROCLAIMING TO THE WORLD THAT YOU EXIST ON YOUR OWN TERMS.", author: "DIRIYE OSMAN" },
-  { quote: "I WANT US TO TALK TO EACH OTHER; AS BLACK AND GAY PEOPLE WHO MAKE UP OUR VAST DIASPORA.", author: "DR ANTOINE ROGERS, BLKOUT CO-FOUNDER" },
-  { quote: "WE WANT TO CREATE A DIALOGUE BETWEEN OUR VARIOUS TRIBES \u2013 THE DADDIES AND THE TWINKS, THE HOMOTHUG AND BLERD, THE CONSCIOUS BROTHER AND THE CLUB KID; FOR WE ARE ALL OF THEM.", author: "MARC THOMPSON, BLKOUT CO-FOUNDER" },
-  { quote: "WE STARTED A CONVERSATION TO LIBERATE, NOT CONSTRAIN; TO WRESTLE WITH THE DIFFICULT QUESTIONS, NOT HIDE FROM THEM; TO CHALLENGE AND SUPPORT.", author: "ROB BERKELEY, BLKOUT CO-FOUNDER" }
-];
 
 // Simple error boundary component for better UX
 class ErrorBoundary extends React.Component<any, any> {
@@ -167,10 +144,6 @@ function getSectionDot(tab: string): string {
   return SECTION_DOT[tab] || 'text-liberation-gold-divine';
 }
 
-// Shared sizing/shape for the "Where to go next" circles at the foot of the
-// homepage — colour is supplied per-destination alongside this base.
-const CIRCLE_LINK_BASE = 'flex items-center justify-center w-24 h-24 md:w-28 md:h-28 rounded-full text-center text-xs md:text-sm font-bold uppercase tracking-wide leading-tight px-2 shadow-liberation-lg transition-transform hover:scale-110';
-
 // Function to get initial tab from URL path
 function getInitialTabFromURL(): NavigationTab {
   const path = window.location.pathname.slice(1); // Remove leading slash
@@ -198,7 +171,6 @@ function getStorySlugFromURL(): string | undefined {
 export default function App() {
   // State for navigation and platform functionality
   const [activeTab, setActiveTab] = useState<NavigationTab>(getInitialTabFromURL());
-  const [currentQuote, setCurrentQuote] = useState(0);
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false); // Require authentication
   const [showIVOR, setShowIVOR] = useState(() => {
     // Open chat if ?chat=open is in URL (from external links), or if a question was handed in (?q=…)
@@ -229,19 +201,6 @@ export default function App() {
   const changeActiveTab = (tab: NavigationTab) => {
     setActiveTab(tab);
     window.history.pushState({}, '', `/${tab === 'liberation' ? '' : tab}`);
-  };
-
-  // Quote rotation effect - resets on tab change so returning to homepage restarts
-  useEffect(() => {
-    if (activeTab !== 'liberation') return;
-    const quoteInterval = setInterval(() => {
-      setCurrentQuote(prev => (prev + 1) % LIBERATION_QUOTES.length);
-    }, 8000);
-    return () => clearInterval(quoteInterval);
-  }, [activeTab]);
-
-  const advanceQuote = () => {
-    setCurrentQuote(prev => (prev + 1) % LIBERATION_QUOTES.length);
   };
 
   // Handle browser back/forward navigation
@@ -398,93 +357,14 @@ export default function App() {
         <HomeStatement onAbout={() => changeActiveTab('about')} />
       </div>
 
-      {/* Rotating Liberation Quotes — below the statement; less important than the gateway. */}
-      <section
-        onClick={advanceQuote}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') advanceQuote(); }}
-        aria-label="Tap to see next quote"
-        className="bg-liberation-black-power p-6 md:p-8 border-4 border-liberation-gold-divine mb-8 shadow-xl cursor-pointer select-none group"
-      >
-        <div className="text-center">
-          <blockquote
-            key={currentQuote}
-            className="text-2xl md:text-3xl lg:text-4xl font-black text-liberation-sovereignty-gold mb-4 leading-tight animate-fade-in"
-            style={{
-              textShadow: '2px 2px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000'
-            }}
-          >
-            &ldquo;{LIBERATION_QUOTES[currentQuote].quote}&rdquo;
-          </blockquote>
-          <cite
-            key={`cite-${currentQuote}`}
-            className="text-lg md:text-xl font-bold text-gray-300 uppercase block mb-4 animate-fade-in"
-            style={{
-              textShadow: '1px 1px 0px #000, -1px -1px 0px #000, 1px -1px 0px #000, -1px 1px 0px #000'
-            }}
-          >
-            &mdash; {LIBERATION_QUOTES[currentQuote].author}
-          </cite>
-          {/* Dot indicators */}
-          <div className="flex justify-center gap-1.5 mt-2">
-            {LIBERATION_QUOTES.map((_, i) => (
-              <span
-                key={i}
-                className={`inline-block w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === currentQuote
-                    ? 'bg-liberation-sovereignty-gold scale-125'
-                    : 'bg-gray-600 group-hover:bg-gray-500'
-                }`}
-              />
-            ))}
-          </div>
-          <p className="text-gray-500 text-xs mt-3 opacity-0 group-hover:opacity-100 transition-opacity">
-            Tap for next quote
-          </p>
-        </div>
-      </section>
+      {/* BLKOUT News tickertape (29 Nov 2026, replacing the rotating quotes). */}
+      <div className="hb" style={{ marginTop: 0 }}>
+        <NewsTicker />
 
-      {/* Where to go next — eight destinations, each its own circle and colour,
-          moved to the foot of the page (Rob, 29 Aug 2026). Two groups of four:
-          BLKOUT's own pages first, then the wider platform's other sites. */}
-      <section className="max-w-3xl mx-auto mt-4 mb-8 px-2 text-center">
-        <p className="text-xs uppercase tracking-[0.2em] text-gray-500 font-bold mb-6">
-          Where to go next
-        </p>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6 justify-items-center">
-          <button onClick={() => changeActiveTab('ten-years')} className={cn(CIRCLE_LINK_BASE, 'bg-liberation-gold-divine text-liberation-black-power')}>
-            Ten Years
-          </button>
-          <button onClick={() => changeActiveTab('movement')} className={cn(CIRCLE_LINK_BASE, 'bg-liberation-pride-cyan text-liberation-black-power')}>
-            Movement
-          </button>
-          <button onClick={() => changeActiveTab('shop')} className={cn(CIRCLE_LINK_BASE, 'bg-liberation-pride-orange text-liberation-black-power')}>
-            Shop
-          </button>
-          <a href="https://comms.blkoutuk.com/discover" className={cn(CIRCLE_LINK_BASE, 'bg-liberation-pride-blue text-liberation-black-power')}>
-            Discover
-          </a>
-          <a href="https://news.blkoutuk.com" target="_blank" rel="noopener noreferrer" className={cn(CIRCLE_LINK_BASE, 'bg-liberation-pride-purple-deep text-white')}>
-            News
-          </a>
-          <a href="https://events.blkoutuk.com" target="_blank" rel="noopener noreferrer" className={cn(CIRCLE_LINK_BASE, 'bg-liberation-events text-liberation-black-power')}>
-            Events
-          </a>
-          <a href="https://commons.blkoutuk.com" target="_blank" rel="noopener noreferrer" className={cn(CIRCLE_LINK_BASE, 'bg-liberation-pan-african-green text-white')}>
-            Commons
-          </a>
-          <a href="https://blkouthub.com" target="_blank" rel="noopener noreferrer" className={cn(CIRCLE_LINK_BASE, 'bg-liberation-pride-purple text-liberation-black-power')}>
-            The Hub
-          </a>
-        </div>
-        <p className="text-sm text-gray-400 leading-relaxed mt-8">
-          BLKOUT is a Community Benefit Society — member-owned, asset-locked, built to outlast us.{' '}
-          <button onClick={() => changeActiveTab('ten-years')} className="text-liberation-gold-divine hover:underline font-bold">
-            The full ten years →
-          </button>
-        </p>
-      </section>
+        {/* Where to go next: a departure board of destinations across the platform (29 Nov 2026,
+            replacing the pastel circles), with a 'try a new destination' leap. */}
+        <DepartureBoard onGo={(tab) => changeActiveTab(tab as NavigationTab)} />
+      </div>
 
     </div>
   );
