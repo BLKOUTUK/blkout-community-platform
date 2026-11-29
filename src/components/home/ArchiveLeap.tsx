@@ -38,7 +38,8 @@ async function archivePool(): Promise<Piece[]> {
   const r = await fetch('/api/stories?limit=500');
   if (!r.ok) throw new Error('archive unavailable');
   const d = await r.json();
-  const list: Piece[] = Array.isArray(d?.data) ? d.data : Array.isArray(d?.data?.stories) ? d.data.stories : [];
+  const list: Piece[] | null = Array.isArray(d?.data) ? d.data : Array.isArray(d?.data?.stories) ? d.data.stories : null;
+  if (!list) throw new Error('archive unavailable');
   cache = list.filter((p) => p?.slug && p.source === 'archive');
   return cache;
 }
@@ -132,10 +133,17 @@ export function LeapButton({ variant = 'link', label = LEAP_LABEL }: { variant?:
 export function LeapBanner({ slug, publishedAt }: { slug: string; publishedAt?: string }) {
   const { state, message, setMessage, run } = useLeap();
   const year = publishedAt ? String(publishedAt).slice(0, 4) : '';
-  const newRound = new URLSearchParams(window.location.search).get('round') === 'new';
+  const [newRound] = useState(() => new URLSearchParams(window.location.search).get('round') === 'new');
   useEffect(() => {
-    if (newRound) setMessage(NEW_ROUND);
-  }, [newRound]);
+    if (!newRound) return;
+    setMessage(NEW_ROUND);
+    const q = new URLSearchParams(window.location.search);
+    if (q.has('round')) {
+      q.delete('round');
+      const qs = q.toString();
+      window.history.replaceState(window.history.state, '', window.location.pathname + (qs ? `?${qs}` : ''));
+    }
+  }, [newRound, setMessage]);
   return (
     <div className="al-band" role="note">
       <div className="al-where">
