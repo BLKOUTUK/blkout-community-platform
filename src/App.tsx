@@ -18,7 +18,6 @@ import TenYears from '@/components/pages/TenYears';
 import PrinciplesPage from '@/components/pages/PrinciplesPage';
 import ArticleDetail from '@/components/pages/ArticleDetail';
 import DiscoverPage from '@/components/pages/DiscoverPage.enhanced';
-import Footer from '@/components/ui/Footer';
 import IVORIntroduction from '@/components/pages/IVORIntroduction';
 import IVORAssistant from './components/ivor/IVORAssistant';
 import GovernancePage from '@/components/pages/GovernancePage';
@@ -611,9 +610,6 @@ export default function App() {
           <main className="container mx-auto px-4 py-8">
             {renderContent()}
           </main>
-
-          {/* Footer */}
-          <Footer onNavigate={(tab) => changeActiveTab(tab as NavigationTab)} currentTab={activeTab} />
 
           {/* IVOR Assistant Overlay */}
           {showIVOR && (
