@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './HomeBands.css';
-import { LeapButton } from './ArchiveLeap';
+import { LeapButton, LEAP_INVITE } from './ArchiveLeap';
 
 /**
  * Two homepage bands (29 Nov 2026, replacing the rotating quotes and the
@@ -259,7 +259,7 @@ export function DepartureBoard({ onGo }: { onGo: (tab: string) => void }) {
         <span>Try a new destination <span aria-hidden="true">→</span></span>
         <span className="db-leap-tag" aria-hidden="true">Platform ?</span>
       </button>
-      <LeapButton label="Or take me somewhere I've not been: a piece from the archive" />
+      <LeapButton label={LEAP_INVITE} />
     </section>
   );
 }

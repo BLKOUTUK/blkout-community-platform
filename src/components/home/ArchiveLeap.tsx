@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './ArchiveLeap.css';
 
 /**
@@ -54,7 +54,12 @@ function storageWorks(): boolean {
   }
 }
 
-export const LEAP_LABEL = storageWorks() ? "Take me somewhere I've not been" : 'Take me somewhere in the archive';
+const REMEMBERS = storageWorks();
+export const LEAP_LABEL = REMEMBERS ? "Take me somewhere I've not been" : 'Take me somewhere in the archive';
+export const LEAP_INVITE = REMEMBERS
+  ? "Or take me somewhere I've not been: a piece from the archive"
+  : 'Or take me somewhere in the archive';
+const NEW_ROUND = "You've opened every piece in this browser. Starting again";
 
 /** Resolves only if navigation could not happen; rejects with a message to show. */
 export async function leapToArchive(currentSlug?: string) {
@@ -64,6 +69,7 @@ export async function leapToArchive(currentSlug?: string) {
   } catch {
     throw new Error('The archive is resting. Try again in a moment.');
   }
+  if (pool.length === 0) throw new Error('The archive is resting. Try again in a moment.');
   const others = pool.filter((p) => p.slug !== currentSlug);
   if (others.length === 0) throw new Error('This is the only piece in the archive for now.');
   const seen = new Set(readSeen());
@@ -84,6 +90,17 @@ type LeapState = 'idle' | 'busy' | 'failed';
 function useLeap() {
   const [state, setState] = useState<LeapState>('idle');
   const [message, setMessage] = useState('');
+  // Back from a piece restores this page from the bfcache: reset, or the button stays "busy".
+  useEffect(() => {
+    const reset = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        setState('idle');
+        setMessage('');
+      }
+    };
+    window.addEventListener('pageshow', reset);
+    return () => window.removeEventListener('pageshow', reset);
+  }, []);
   const run = (currentSlug?: string) => {
     if (state === 'busy') return;
     setState('busy');
@@ -94,7 +111,7 @@ function useLeap() {
       setMessage(e.message);
     });
   };
-  return { state, message, run };
+  return { state, message, setMessage, run };
 }
 
 export function LeapButton({ variant = 'link', label = LEAP_LABEL }: { variant?: 'link' | 'button' | 'outline'; label?: string }) {
@@ -113,13 +130,16 @@ export function LeapButton({ variant = 'link', label = LEAP_LABEL }: { variant?:
 
 /** Band shown above an archive piece reached by a leap. */
 export function LeapBanner({ slug, publishedAt }: { slug: string; publishedAt?: string }) {
-  const { state, message, run } = useLeap();
+  const { state, message, setMessage, run } = useLeap();
   const year = publishedAt ? String(publishedAt).slice(0, 4) : '';
   const newRound = new URLSearchParams(window.location.search).get('round') === 'new';
+  useEffect(() => {
+    if (newRound) setMessage(NEW_ROUND);
+  }, [newRound]);
   return (
     <div className="al-band" role="note">
       <div className="al-where">
-        <p className="al-k">{newRound ? "You've read the whole archive here. Starting again" : 'You leapt into the archive'}</p>
+        <p className="al-k">{newRound ? NEW_ROUND : 'You leapt into the archive'}</p>
         {year ? <p className="al-year"><span className="al-from">from</span> {year}</p> : null}
       </div>
       <div className="al-actions">
