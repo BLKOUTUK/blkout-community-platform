@@ -1,13 +1,15 @@
 {
-  "edition": "November 2026",
-  "edition_url": "https://comms.blkoutuk.com/november2026-newsletter.html",
+  "edition": "December 2026",
+  "edition_url": "https://comms.blkoutuk.com/december2026-newsletter.html",
   "note": "Homepage tickertape. Refresh with each newsletter edition (blkout-newsletter skill). Items past their 'until' date drop off by themselves.",
   "items": [
-    { "title": "You're invited: BLKOUT's first AGM, Wednesday 25 November", "label": "AGM", "href": "https://commons.blkoutuk.com/agm", "until": "2026-11-25" },
-    { "title": "What We Pass Along: five short films, five Mondays, to 14 December", "label": "Voices", "href": "https://voices.blkoutuk.com/videos", "until": "2026-12-14" },
-    { "title": "Save the date: Joseph Beam Day, Monday 28 December, the day membership opens", "label": "Beam Day", "href": "https://commons.blkoutuk.com/set-a-place", "until": "2026-12-28" },
+    { "title": "Pull up a chair: Joseph Beam Day, Monday 28 December, Croydon. Lunch £28 until 12 December", "label": "Beam Day", "href": "https://www.zeffy.com/en-GB/ticketing/a-day-in-the-life-joseph-beam-day--2026?utm_source=ticker&utm_medium=web&utm_campaign=december-2026", "until": "2026-12-28" },
+    { "title": "Can't be there? Set a place for someone. Give by Monday 7 December", "label": "Set a place", "href": "https://commons.blkoutuk.com/set-a-place", "until": "2026-12-13" },
+    { "title": "Membership opens on Beam Day: £10 to join, First Wave to 31 January", "label": "Membership", "href": "https://commons.blkoutuk.com/beam-day", "until": "2027-01-31" },
+    { "title": "World AIDS Day: we remember. We look after each other", "label": "1 December", "href": "https://comms.blkoutuk.com/december2026-newsletter.html", "until": "2026-12-02" },
+    { "title": "What We Pass Along: five short films, to 14 December", "label": "Voices", "href": "https://voices.blkoutuk.com/videos", "until": "2026-12-14" },
+    { "title": "BLKOUT Local reaches Birmingham", "label": "Local", "href": "https://events.blkoutuk.com/birmingham/" },
     { "title": "BLKOUT's Year One, in our directors' own words", "label": "Year One", "href": "https://blkoutuk.com/year-one" },
-    { "title": "What's in your sky? Two minutes, stars only, no names", "label": "Constellations", "href": "https://commons.blkoutuk.com/sky.html" },
     { "title": "BLKOUTHUB: members only, no algorithm, no spectators", "label": "BLKOUTHUB", "href": "https://blkouthub.com/invitation?code=BE862C" }
   ]
 }
