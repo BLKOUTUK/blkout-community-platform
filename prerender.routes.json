@@ -7,7 +7,7 @@
     {
       "path": "/",
       "title": "BLKOUT UK — the Black Queer Men's Liberation Collective",
-      "description": "BLKOUT is the Black Queer Men's Liberation Collective. We host gatherings, build space for dialogue, and create community-owned technology for the health, wealth and happiness of Black gay, bi and trans men across the UK.",
+      "description": "BLKOUT (Blackout UK) is the Black Queer Men's Liberation Collective. We host gatherings, build space for dialogue, and create community-owned technology for the health, wealth and happiness of Black gay, bi and trans men across the UK.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -17,7 +17,8 @@
             "name": "BLKOUT UK",
             "alternateName": [
               "BLKOUT",
-              "BLKOUT CBS"
+              "BLKOUT CBS",
+              "Blackout UK"
             ],
             "legalName": "BLKOUT Creative Ltd",
             "url": "https://blkoutuk.com",
@@ -187,7 +188,7 @@
       "path": "/liberation",
       "canonical": "/",
       "title": "BLKOUT UK — the Black Queer Men's Liberation Collective",
-      "description": "BLKOUT is the Black Queer Men's Liberation Collective. We host gatherings, build space for dialogue, and create community-owned technology for the health, wealth and happiness of Black gay, bi and trans men across the UK.",
+      "description": "BLKOUT (Blackout UK) is the Black Queer Men's Liberation Collective. We host gatherings, build space for dialogue, and create community-owned technology for the health, wealth and happiness of Black gay, bi and trans men across the UK.",
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -197,7 +198,8 @@
             "name": "BLKOUT UK",
             "alternateName": [
               "BLKOUT",
-              "BLKOUT CBS"
+              "BLKOUT CBS",
+              "Blackout UK"
             ],
             "legalName": "BLKOUT Creative Ltd",
             "url": "https://blkoutuk.com",
