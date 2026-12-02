@@ -11,7 +11,7 @@ const DROP_SLUG = 'compass-journal';
 //   public/videos/drops/compass-journal.mp4 — looping muted hero, 10–15s
 const HERO_VIDEO: string | undefined = undefined;
 // Hero still — accio-specs internal, optimised.
-const HERO_POSTER: string | undefined = '/images/drops/compass-journal-hero.jpg';
+const HERO_POSTER: string | undefined = '/images/drops/compass-journal-hardback-3d.jpg';
 // Inside-the-journal gallery — accio-specs + journal-package spreads.
 const GALLERY: string[] = [
   '/images/drops/compass-journal-spread-1.jpg',
@@ -22,12 +22,13 @@ const GALLERY: string[] = [
   '/images/drops/compass-journal-spread-6.jpg',
 ];
 
-// Estimates — firm up before any card is touched. Edit these as numbers land.
+// Second printing, run as a Drop (Rob, 2 Dec 2026). THRESHOLD is set from WTTB's reprint price: confirm before launch.
+const THRESHOLD = 50;
 const SPECS = [
-  { label: 'Estimated price', value: '£15–25' },
-  { label: 'Format', value: 'Softbound · ~80 pp · A5' },
-  { label: 'Threshold', value: '~150 copies' },
-  { label: 'Aiming for', value: 'Pride 2026' },
+  { label: 'Price', value: '£15' },
+  { label: 'Postage (UK)', value: '£2.95' },
+  { label: 'Format', value: 'Hardback · 128 pp · A5' },
+  { label: 'We print at', value: `${THRESHOLD} copies` },
 ];
 
 export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
@@ -70,7 +71,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
       const isDuplicate = insertError.code === '23505' || /duplicate/i.test(insertError.message);
       setError(
         isDuplicate
-          ? "You're already on the list — we'll write when the print run triggers."
+          ? "You're already on the list. We'll email you when we reach the target."
           : "Couldn't save your reservation right now. Try again, or email rob@blkoutuk.com.",
       );
       setSubmitting(false);
@@ -99,7 +100,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
               ← back to /shop
             </span>
           </a>
-          <span>Drop 01 · Print run pending</span>
+          <span>Drop 01 · Reservations open</span>
         </div>
 
         {/* HERO */}
@@ -112,7 +113,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
             <span className="text-liberation-gold-divine">In print.</span>
           </h1>
           <p className="font-disrupt italic text-xl md:text-2xl leading-snug text-liberation-neutral-300 max-w-[42ch] mt-6 mb-0">
-            The graphic novel and workshop record — bound, printed, brought home.
+            A guided journal in seven steps, inspired by the life of Ivor Cummings. Hardback, £15.
           </p>
           <hr className="h-1.5 bg-liberation-sovereignty-gold border-0 mt-10 w-24" />
         </header>
@@ -133,7 +134,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
               <source src={HERO_VIDEO} type="video/mp4" />
             </video>
           ) : HERO_POSTER ? (
-            <img src={HERO_POSTER} {...imageSize(HERO_POSTER)} alt="Ivor's Compass print journal" className="w-full h-auto block" />
+            <img src={HERO_POSTER} {...imageSize(HERO_POSTER)} alt="Ivor's Compass, the BLKOUT hardback journal" className="w-full h-auto block" />
           ) : (
             <div
               className="border border-dashed border-liberation-neutral-800 min-h-[24rem] md:min-h-[32rem] grid place-items-center text-liberation-neutral-700 text-sm tracking-[0.2em] uppercase"
@@ -157,10 +158,10 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
               His name was Ivor Cummings. <em className="font-disrupt italic">You weren't taught about him.</em> That was the point.
             </p>
             <p className="m-0">
-              <span className="font-disrupt italic text-white">Ivor's Compass</span> is the graphic novel we made to put him back. Seven directions through one man's life — <em className="font-disrupt italic">home, night, fire, threshold, shadow, silence, return.</em> Workshop panels, prompts, the names that came up across four sessions in Croydon.
+              <span className="font-disrupt italic text-white">Ivor's Compass</span> is the journal we made to put him back. Seven steps through one man's life: <em className="font-disrupt italic">home, night, fire, threshold, shadow, silence, return.</em> Each step begins with a moment from Ivor's story, then hands you the pen.
             </p>
             <p className="m-0">
-              The journal binds it. The version you can hold. The version you can hand to someone.
+              Write your answers, or say them into the free app. Join the online journal club. By the last page, your story is written down. Made by Black queer men, for Black queer men and the communities we're part of.
             </p>
           </div>
         </section>
@@ -172,7 +173,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
               Inside the journal
             </span>
             <p className="font-disrupt italic text-xl text-liberation-neutral-300 max-w-[55ch] m-0">
-              Sample spreads from the seven-directions panels and the Croydon workshop record. Final design and pagination still in production.
+              Early design spreads. The printed pages differ in places.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 md:gap-4">
@@ -197,20 +198,18 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
           }}
         >
           <p className="font-disrupt italic text-2xl md:text-3xl lg:text-4xl leading-snug text-white max-w-[34ch] mx-auto m-0">
-            Seven directions. <span className="not-italic font-display font-black uppercase tracking-tight text-liberation-gold-divine">One man's life.</span> A way back to ourselves.
+            Seven steps. <span className="not-italic font-display font-black uppercase tracking-tight text-liberation-gold-divine">One man's life.</span> A way back to ourselves.
           </p>
           <p className="font-display text-xs tracking-[0.25em] uppercase text-liberation-neutral-500 mt-8 mb-0">
-            Compass · workshop record · 2026
+            Ivor's Compass · first edition · 2027
           </p>
         </section>
 
-        {/* What we're aiming for — honest pre-launch specs.
-            Editorial framing (not SaaS pricing strip) so the placeholder
-            values read as transparency rather than missing data. */}
+        {/* The terms, limits first (no small print). */}
         <section className="mb-20 border-t border-b border-liberation-neutral-800 py-10">
           <div className="grid grid-cols-1 lg:grid-cols-[14rem_1fr] gap-6 lg:gap-16">
             <span className="font-display uppercase tracking-widest text-xs text-liberation-neutral-500">
-              What we're aiming for
+              How this drop works
             </span>
             <div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -225,9 +224,12 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
                   </div>
                 ))}
               </div>
-              <p className="font-disrupt italic text-sm text-liberation-neutral-500 mt-6 m-0 max-w-[55ch]">
-                All four firm up before any card is touched. We'll write to confirm before charging.
-              </p>
+              <ul className="mt-8 mb-0 pl-0 list-none space-y-4 max-w-[60ch] text-lg leading-relaxed text-liberation-neutral-300">
+                <li><strong className="text-white">Nothing to pay now.</strong> Reserve a copy. We print when {THRESHOLD} of us have.</li>
+                <li><strong className="text-white">Target reached within 30 days:</strong> we email you a link to pay (7 days). Your journal arrives about five weeks after the target is reached.</li>
+                <li><strong className="text-white">Not reached in 30 days:</strong> we ask if you still want yours. Say yes to stay in.</li>
+                <li><strong className="text-white">Not reached in 90 days:</strong> the drop closes and we let you know. You've paid nothing.</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -247,7 +249,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
                 You're on the list.
               </h2>
               <p className="font-disrupt italic text-lg text-liberation-neutral-300 max-w-[50ch] m-0">
-                We'll write when the print run triggers — payment then, delivery soon after.
+                We'll email you when we reach the target, with a link to pay. If we haven't reached it in 30 days, we'll ask if you still want yours.
               </p>
             </div>
           ) : (
@@ -256,7 +258,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
                 Tell us you're in.
               </h2>
               <p className="font-disrupt italic text-lg text-liberation-neutral-300 max-w-[55ch] mb-10">
-                No payment yet. The card gets charged when the run triggers — and only then. Don't hit threshold? Nothing happens to your card.
+                Nothing to pay now, and no card details. If we reach the target, we email you a link to pay. If we don't, you've paid nothing.
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl">
