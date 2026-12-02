@@ -22,8 +22,8 @@ const GALLERY: string[] = [
   '/images/drops/compass-journal-spread-6.jpg',
 ];
 
-// Second printing, run as a Drop (Rob, 2 Dec 2026). THRESHOLD is set from WTTB's reprint price: confirm before launch.
-const THRESHOLD = 50;
+// Second printing, run as a Drop (Rob, 2 Dec 2026). Target 30 copies (Rob, 2 Dec 2026).
+const THRESHOLD = 30;
 const SPECS = [
   { label: 'Price', value: '£15' },
   { label: 'Postage (UK)', value: '£2.95' },
