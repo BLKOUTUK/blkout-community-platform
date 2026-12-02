@@ -26,7 +26,7 @@ const GALLERY: string[] = [
 const THRESHOLD = 30;
 const SPECS = [
   { label: 'Price', value: '£15' },
-  { label: 'Postage (UK)', value: '£2.95' },
+  { label: 'Postage (UK)', value: '£3.50' },
   { label: 'Format', value: 'Hardback · 128 pp · A5' },
   { label: 'We print at', value: `${THRESHOLD} copies` },
 ];
@@ -36,6 +36,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
   const [email, setEmail] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [motivation, setMotivation] = useState('');
+  const [newsletter, setNewsletter] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -62,6 +63,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
         email: email.trim().toLowerCase(),
         quantity_intent: quantity,
         motivation_text: motivation.trim() || null,
+        newsletter_opt_in: newsletter,
         utm_source: params.get('utm_source'),
         utm_medium: params.get('utm_medium'),
         utm_campaign: params.get('utm_campaign'),
@@ -323,6 +325,17 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
                     className="bg-transparent border border-liberation-neutral-800 rounded-none px-4 py-3 text-white text-base outline-none transition-colors focus:border-liberation-sovereignty-gold resize-y"
                   />
                 </div>
+
+                <label htmlFor="c-news" className="md:col-span-2 flex items-start gap-3 text-base text-liberation-neutral-300 cursor-pointer">
+                  <input
+                    id="c-news"
+                    type="checkbox"
+                    checked={newsletter}
+                    onChange={(e) => setNewsletter(e.target.checked)}
+                    className="mt-1 h-5 w-5 accent-liberation-gold-divine"
+                  />
+                  <span>Send me the BLKOUT monthly newsletter too. <span className="text-liberation-neutral-500">Optional. Unsubscribe any time.</span></span>
+                </label>
 
                 {error && (
                   <p className="md:col-span-2 m-0 text-base text-liberation-error">{error}</p>
