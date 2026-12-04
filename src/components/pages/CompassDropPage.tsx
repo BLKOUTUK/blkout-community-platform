@@ -158,7 +158,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
           </span>
           <div className="space-y-6 max-w-[55ch] text-liberation-neutral-300 text-lg leading-relaxed">
             <p className="m-0">
-              A Black queer man at the heart of the British civil service. The 1940s and 50s. He met the Empire Windrush at Tilbury — and the men who arrived with it. He ran West African student welfare. He hosted the parties where the first generations of Black queer London learned each other.
+              A Black queer man who opened doors. At twenty-one he became warden of Aggrey House, home to Africa's future leaders in London. In the Blitz, when Black Londoners were turned away from air-raid shelters, he made sure the doors opened. He was the Colonial Office's first Black official. In 1948 he stood on the dock at Tilbury to welcome the Windrush, and found its passengers somewhere to stay. Ten years later he trained independent Ghana's first diplomats. He did all of it when the law said men like him were criminals.
             </p>
             <p className="m-0">
               His name was Ivor Cummings. <em className="font-disrupt italic">You weren't taught about him.</em> That was the point.

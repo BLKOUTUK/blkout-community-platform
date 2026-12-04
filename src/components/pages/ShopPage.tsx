@@ -485,6 +485,7 @@ export default function ShopPage({ onAskIvor }: ShopPageProps) {
           <p className="font-display font-black uppercase tracking-tight text-xl m-0 mb-3">
             Where this is right now
           </p>
+          <p className="font-mono text-xs tracking-[0.2em] uppercase text-liberation-neutral-400 mt-0 mb-4">Updated Friday 4 December 2026</p>
           <ul className="text-liberation-neutral-300 m-0 pl-0 list-none text-base leading-relaxed max-w-[60ch] space-y-2">
             <li><strong className="text-white">Live now:</strong> Joseph Beam Day tickets, apparel, donations.</li>
             <li><strong className="text-white">Reservations open:</strong> the Ivor&rsquo;s Compass journal. We print when 30 of us are in.</li>
