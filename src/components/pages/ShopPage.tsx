@@ -144,7 +144,7 @@ interface NextEvent {
   location: string | null;
 }
 
-export default function ShopPage({ onNavigate, onAskIvor }: ShopPageProps) {
+export default function ShopPage({ onAskIvor }: ShopPageProps) {
   const [nextEvent, setNextEvent] = useState<NextEvent | null>(null);
 
   useEffect(() => {
@@ -169,13 +169,6 @@ export default function ShopPage({ onNavigate, onAskIvor }: ShopPageProps) {
     const t = setTimeout(() => document.getElementById('beam-day')?.scrollIntoView({ block: 'start' }), 300);
     return () => clearTimeout(t);
   }, []);
-
-  const goMembership = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (onNavigate) {
-      e.preventDefault();
-      onNavigate('shop/membership');
-    }
-  };
 
   return (
     <main className="bg-liberation-black-power min-h-screen px-6 md:px-12 text-white">
@@ -202,7 +195,7 @@ export default function ShopPage({ onNavigate, onAskIvor }: ShopPageProps) {
             <span className="text-liberation-pride-orange">Bring it home.</span>
           </h1>
           <p className="font-disrupt italic text-xl md:text-2xl lg:text-[1.75rem] leading-snug text-liberation-neutral-300 max-w-[42ch] mt-8 mb-0">
-            Three clothing ranges. A graphic novel in print. Organic cotton, printed to order — designs you won't find anywhere else.
+            Three clothing ranges. A journal in print. Organic cotton, printed to order — designs you won't find anywhere else.
           </p>
           <hr className="h-1.5 bg-liberation-pride-orange border-0 mt-12 w-24" />
         </header>
@@ -313,32 +306,32 @@ export default function ShopPage({ onNavigate, onAskIvor }: ShopPageProps) {
           <SectionHeader
             roman="II · Pre-orders"
             name="Drops."
-            pitch="Limited print runs, threshold-to-print. You commit at order; we charge once enough of us are in. No inventory, no waste."
+            pitch="Limited print runs. Reserve a copy and pay nothing: when enough of us are in, we email you a link to pay. No inventory, no waste."
           />
           <div className="mt-8">
             <a
               href="/shop/drops/compass-journal"
               className="border border-liberation-neutral-800 border-t-4 border-t-liberation-pride-orange p-8 flex flex-col min-h-[22rem] transition-colors hover:border-liberation-pride-orange hover:border-t-liberation-pride-orange"
             >
-              <img width={1080} height={1350}
-                src="/images/drops/compass-journal-card.jpg"
-                alt="Ivor's Compass print journal"
+              <img width={1600} height={900}
+                src="/images/drops/compass-journal-hardback-3d.jpg"
+                alt="Ivor's Compass, the hardback journal"
                 className="w-full h-auto block mb-6"
               />
               <span className="font-mono text-xs text-liberation-pride-orange tracking-[0.2em] uppercase">
-                drop 01 · printing soon
+                drop 01 · reservations open
               </span>
               <h3 className="font-display font-black uppercase tracking-tight text-2xl md:text-3xl my-2 leading-none">
-                Ivor's Compass — print journal
+                Ivor's Compass: the journal
               </h3>
               <p className="font-disrupt italic text-liberation-neutral-300 text-base leading-snug m-0">
-                The graphic novel and workshop record, in print. Pre-order to bring it home.
+                A guided journal in seven steps, inspired by the life of Ivor Cummings. Hardback, £15. We print when 30 of us are in.
               </p>
             </a>
           </div>
           <CTA href="/shop/drops/compass-journal" label="See drop 01 →" />
           <p className="font-disrupt italic text-sm text-liberation-neutral-500 mt-6 max-w-[60ch]">
-            You're not charged until the print run triggers. If a drop doesn't reach threshold, no card gets touched. More drops as partnerships confirm.
+            Nothing to pay when you reserve, and no card details. If a drop doesn't reach its target within 90 days, it closes and you've paid nothing.
           </p>
         </section>
 
@@ -347,18 +340,17 @@ export default function ShopPage({ onNavigate, onAskIvor }: ShopPageProps) {
           <SectionHeader
             roman="III · Become"
             name="Membership."
-            pitch="Three ways into the cooperative. None are about influence — governance is one-member-one-vote, regardless. All are about access."
+            pitch="BLKOUT is a co-operative: our members own it, one member, one vote. Membership opens on Joseph Beam Day, Monday 28 December 2026."
           />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-4 mt-8">
             {[
-              { roman: 'I', price: 'In-kind', name: 'Activity, not money', brief: 'Refer, share, upvote, witness. Everyone gives something.' },
-              { roman: 'II', price: '£3 /mo', name: 'Sustaining', brief: 'One coffee a month, given to a cooperative you can vote inside.' },
-              { roman: 'III', price: '£10 /mo', name: 'Patron', brief: "Same vote. Same room. More of the work that gets made because you're sustaining it." },
+              { roman: 'I', price: '£10', name: 'To join', brief: 'Paid when you join. One member, one vote.' },
+              { roman: 'II', price: '£10 /yr', name: 'Subscription', brief: 'Your first £10 within three months: £20 in your first three months, then £10 a year.' },
+              { roman: 'III', price: '£20 in kind', name: 'Time instead of money', brief: 'Time, skills or something the collective can use, agreed with two of our directors.' },
             ].map((t) => (
               <a
                 key={t.roman}
-                href="/shop/membership"
-                onClick={goMembership}
+                href="https://commons.blkoutuk.com/join?from=shop"
                 className="border border-liberation-neutral-800 p-6 transition-colors hover:border-liberation-pride-orange hover:bg-[rgba(255,140,0,0.04)]"
               >
                 <span className="font-mono text-xs text-liberation-pride-orange tracking-[0.2em] uppercase">
@@ -370,7 +362,10 @@ export default function ShopPage({ onNavigate, onAskIvor }: ShopPageProps) {
               </a>
             ))}
           </div>
-          <CTA href="/shop/membership" label="Join the cooperative →" primary onClick={goMembership} />
+          <CTA href="https://commons.blkoutuk.com/join?from=shop" label="Tell me when it opens →" primary />
+          <p className="font-disrupt italic text-sm text-liberation-neutral-500 mt-6 max-w-[60ch]">
+            You need to be 16 or over. Everyone we admit by 31 January 2027 is a First Wave member.
+          </p>
         </section>
 
         {/* IV · EVENTS */}
@@ -378,7 +373,7 @@ export default function ShopPage({ onNavigate, onAskIvor }: ShopPageProps) {
           <SectionHeader
             roman="IV · What's on"
             name="Events."
-            pitch="Workshops, panels, gatherings. Tickets where they're priced; free where they're not. Sustaining and patron tiers carry concessions the board is finalising."
+            pitch="Workshops, panels, gatherings. Tickets where they're priced; free where they're not."
           />
           <a
             href="https://events.blkoutuk.com"
@@ -454,7 +449,7 @@ export default function ShopPage({ onNavigate, onAskIvor }: ShopPageProps) {
             <ZeffyEmbed formUrl="/embed/ticketing/shop-blkoutuk-2" title="Donation form powered by Zeffy" />
           </div>
           <p className="font-disrupt italic text-sm text-liberation-neutral-500 mt-6 max-w-[60ch]">
-            Donations don't get you a vote — that's what membership is for. They just back the work. If you want a say too, <a href="/shop/membership" onClick={goMembership} className="text-liberation-pride-orange not-italic">membership</a> is the way in.
+            Donations don't get you a vote — that's what membership is for. They just back the work. If you want a say too, <a href="https://commons.blkoutuk.com/join?from=shop" className="text-liberation-pride-orange not-italic">membership</a> is the way in.
           </p>
         </section>
 
@@ -485,7 +480,7 @@ export default function ShopPage({ onNavigate, onAskIvor }: ShopPageProps) {
             Where this is right now
           </p>
           <p className="text-liberation-neutral-300 m-0 text-base leading-relaxed max-w-[60ch]">
-            Apparel, the Compass journal pre-order, membership, and donations are live now. Courses open with the first cohort. We mark each surface honestly so you know what's ready and what's promised.
+            Apparel, Compass journal reservations and donations are live now. Membership opens on 28 December. Courses open with the first cohort. We mark each surface honestly so you know what's ready and what's promised.
           </p>
         </section>
 

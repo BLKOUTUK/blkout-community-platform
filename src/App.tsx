@@ -25,7 +25,6 @@ import MobileNav from '@/components/ui/MobileNav';
 import InstallPrompt from '@/components/ui/InstallPrompt';
 import MovementSplit from '@/components/movement/MovementSplit';
 import ShopPage from '@/components/pages/ShopPage';
-import MembershipPage from '@/components/pages/MembershipPage';
 import ApparelPage from '@/components/pages/ApparelPage';
 import ApparelRangePage from '@/components/pages/ApparelRangePage';
 import CompassDropPage from '@/components/pages/CompassDropPage';
@@ -37,6 +36,13 @@ import IntroHero from '@/components/home/IntroHero';
 import HomeStatement from '@/components/home/HomeStatement';
 import { NewsTicker, DepartureBoard } from '@/components/home/HomeBands';
 import { supabase } from '@/lib/supabase';
+
+// Membership lives on commons.blkoutuk.com/join (Rob fixed it, Dec 2026); the old shop tiers page is retired.
+const JOIN_URL = 'https://commons.blkoutuk.com/join?from=shop';
+function MembershipRedirect() {
+  useEffect(() => { window.location.replace(JOIN_URL); }, []);
+  return <p className="p-12 text-white">Membership has moved: <a className="underline" href={JOIN_URL}>commons.blkoutuk.com/join</a></p>;
+}
 
 // API Configuration - Working backend
 const LIBERATION_API = import.meta.env.VITE_API_URL || '/api';
@@ -321,7 +327,7 @@ export default function App() {
       case 'shop':
         return <ShopPage onNavigate={(tab) => changeActiveTab(tab as NavigationTab)} onAskIvor={() => setShowIVOR(true)} />;
       case 'shop/membership':
-        return <MembershipPage />;
+        return <MembershipRedirect />;
       case 'shop/apparel':
         return <ApparelPage onNavigate={(tab) => changeActiveTab(tab as NavigationTab)} />;
       case 'shop/apparel/blkout-proud':
