@@ -99,7 +99,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
 
         {/* Top crumb */}
         <div className="pt-6 flex justify-between items-center gap-4 text-liberation-neutral-400 text-xs tracking-[0.2em] uppercase font-bold">
-          <a href="/shop" onClick={go('shop')} className="whitespace-nowrap text-liberation-sovereignty-gold text-[0.7rem] tracking-[0.25em] py-3" aria-label="Back to the BLKOUT Shop">
+          <a href="/shop" onClick={go('shop')} className="whitespace-nowrap text-liberation-pride-orange text-[0.7rem] tracking-[0.25em] py-3" aria-label="Back to the BLKOUT Shop">
             ← Shop
           </a>
           <span className="hidden sm:inline whitespace-nowrap">Drop 01 · Reservations open</span>
@@ -107,12 +107,12 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
 
         {/* HERO */}
         <header className="pt-16 pb-12 md:pt-20 md:pb-16">
-          <span className="font-display uppercase tracking-widest text-xs text-liberation-sovereignty-gold">
+          <span className="font-display uppercase tracking-widest text-xs text-liberation-pride-orange">
             BLKOUT Drops · Drop 01
           </span>
           <h1 className="font-display font-black uppercase tracking-tight leading-[0.9] text-5xl sm:text-6xl md:text-8xl mt-6 mb-0">
             Ivor's Compass.<br />
-            <span className="text-liberation-gold-divine">In print.</span>
+            <span className="text-liberation-pride-orange">In print.</span>
           </h1>
           <p className="font-disrupt italic text-xl md:text-2xl leading-snug text-liberation-neutral-300 max-w-[42ch] mt-6 mb-0">
             A guided journal in seven steps, inspired by the life of Ivor&nbsp;Cummings. Hardback, £15.
@@ -120,8 +120,8 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
           <p className="font-display font-black uppercase tracking-tight text-xl md:text-2xl leading-snug text-white max-w-[38ch] mt-6 mb-0">
             Reserve now, pay nothing. We print when {THRESHOLD} of us are in. If we don't get there in 90 days, the drop closes and you've paid nothing.
           </p>
-          <a href="#terms" className="inline-block mt-4 text-liberation-sovereignty-gold underline underline-offset-4">How this drop works ↓</a>
-          <hr className="h-1.5 bg-liberation-sovereignty-gold border-0 mt-10 w-24" />
+          <a href="#terms" className="inline-block mt-4 text-liberation-pride-orange underline underline-offset-4">How this drop works ↓</a>
+          <hr className="h-1.5 bg-liberation-pride-orange border-0 mt-10 w-24" />
         </header>
 
         {/* Hero — video > poster > placeholder */}
@@ -205,7 +205,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
           }}
         >
           <p className="font-disrupt italic text-2xl md:text-3xl leading-snug text-white max-w-[34ch] mx-auto m-0 [text-wrap:balance]">
-            Seven steps. <span className="not-italic font-display font-black uppercase tracking-tight text-liberation-gold-divine whitespace-nowrap">One man's life.</span> A way back to ourselves.
+            Seven steps. <span className="not-italic font-display font-black uppercase tracking-tight text-liberation-pride-orange whitespace-nowrap">One man's life.</span> A way back to ourselves.
           </p>
           <p className="font-display text-xs tracking-[0.25em] uppercase text-liberation-neutral-400 mt-8 mb-0">
             Ivor's Compass
@@ -225,7 +225,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
                     <p className="font-display uppercase tracking-widest text-xs text-liberation-neutral-400 m-0 mb-1">
                       {s.label}
                     </p>
-                    <p className="font-mono text-base md:text-lg text-liberation-gold-divine font-medium m-0 leading-tight">
+                    <p className="font-mono text-base md:text-lg text-liberation-pride-orange font-medium m-0 leading-tight">
                       {s.value}
                     </p>
                   </div>
@@ -244,9 +244,9 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
         {/* Reserve form */}
         <section
           id="reserve"
-          className="mb-20 border-t-8 border-liberation-sovereignty-gold pt-12"
+          className="mb-20 border-t-8 border-liberation-pride-orange pt-12"
         >
-          <span className="font-display uppercase tracking-widest text-xs text-liberation-sovereignty-gold">
+          <span className="font-display uppercase tracking-widest text-xs text-liberation-pride-orange">
             Reserve your copy
           </span>
 
@@ -280,7 +280,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="bg-transparent border border-liberation-neutral-500 rounded-none px-4 py-3 text-white text-base outline-none transition-colors focus:border-liberation-sovereignty-gold"
+                    className="bg-transparent border border-liberation-neutral-500 rounded-none px-4 py-3 text-white text-base outline-none transition-colors focus:border-liberation-pride-orange"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -294,7 +294,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="bg-transparent border border-liberation-neutral-500 rounded-none px-4 py-3 text-white text-base outline-none transition-colors focus:border-liberation-sovereignty-gold"
+                    className="bg-transparent border border-liberation-neutral-500 rounded-none px-4 py-3 text-white text-base outline-none transition-colors focus:border-liberation-pride-orange"
                   />
                 </div>
 
@@ -307,7 +307,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
                     id="c-qty"
                     value={quantity}
                     onChange={(e) => setQuantity(parseInt(e.target.value, 10))}
-                    className="bg-transparent border border-liberation-neutral-500 rounded-none px-4 py-3 text-white text-base outline-none transition-colors focus:border-liberation-sovereignty-gold appearance-none cursor-pointer w-full pr-10"
+                    className="bg-transparent border border-liberation-neutral-500 rounded-none px-4 py-3 text-white text-base outline-none transition-colors focus:border-liberation-pride-orange appearance-none cursor-pointer w-full pr-10"
                   >
                     {[1, 2, 3, 4, 5, 10].map((n) => (
                       <option key={n} value={n} className="bg-liberation-black-power">
@@ -315,7 +315,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
                       </option>
                     ))}
                   </select>
-                  <span aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-liberation-sovereignty-gold">▾</span>
+                  <span aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-liberation-pride-orange">▾</span>
                   </div>
                 </div>
 
@@ -330,7 +330,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
                     value={motivation}
                     onChange={(e) => setMotivation(e.target.value)}
                     placeholder="Why this matters to you. Who you'd give a copy to."
-                    className="bg-transparent border border-liberation-neutral-500 rounded-none px-4 py-3 text-white text-base outline-none transition-colors focus:border-liberation-sovereignty-gold resize-y"
+                    className="bg-transparent border border-liberation-neutral-500 rounded-none px-4 py-3 text-white text-base outline-none transition-colors focus:border-liberation-pride-orange resize-y"
                   />
                 </div>
 
@@ -340,7 +340,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
                     type="checkbox"
                     checked={newsletter}
                     onChange={(e) => setNewsletter(e.target.checked)}
-                    className="mt-1 shrink-0 !h-5 !w-5 accent-[#FFD700]"
+                    className="mt-1 shrink-0 !h-5 !w-5 accent-[#ff8c00]"
                   />
                   <span>Send me the BLKOUT monthly newsletter too. <span className="text-liberation-neutral-400">Optional. Unsubscribe any time.</span></span>
                 </label>
@@ -353,7 +353,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="bg-liberation-gold-divine text-liberation-black-power border-0 rounded-none px-8 py-5 font-display font-black text-sm tracking-[0.15em] uppercase cursor-pointer transition-colors hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-liberation-pride-orange text-liberation-black-power border-0 rounded-none px-8 py-5 font-display font-black text-sm tracking-[0.15em] uppercase cursor-pointer transition-colors hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {submitting
                       ? 'Reserving…'
@@ -375,7 +375,7 @@ export default function CompassDropPage({ onNavigate }: CompassDropPageProps) {
               href="https://compass.blkoutuk.com/"
               target="_blank"
               rel="noopener"
-              className="not-italic font-display font-bold uppercase tracking-[0.15em] text-sm text-liberation-sovereignty-gold hover:text-liberation-gold-divine"
+              className="not-italic font-display font-bold uppercase tracking-[0.15em] text-sm text-liberation-pride-orange hover:text-liberation-pride-orange"
             >
               compass.blkoutuk.com →
             </a>

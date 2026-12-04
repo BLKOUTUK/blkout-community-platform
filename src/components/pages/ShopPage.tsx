@@ -218,11 +218,17 @@ export default function ShopPage({ onAskIvor }: ShopPageProps) {
                 >
                   Book tickets &darr;
                 </a>
-                <img
-                  src="https://commons.blkoutuk.com/set-a-place-assets/beam-day-email-table.jpg"
-                  alt="Illustration: Black queer men of every age round a festive table"
+                <video
+                  src="https://commons.blkoutuk.com/beam-day-assets/a-day-in-the-life-title-1x1.mp4"
+                  poster="https://commons.blkoutuk.com/beam-day-assets/a-day-in-the-life-cover-1x1.jpg"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
                   width={1080}
-                  height={864}
+                  height={1080}
+                  aria-label="A Day in the Life: the Joseph Beam Day title film, on loop without sound"
                   className="w-full h-auto mt-8 block"
                 />
                 <ul className="mt-8 border-t border-liberation-neutral-800 list-none p-0">
@@ -479,9 +485,13 @@ export default function ShopPage({ onAskIvor }: ShopPageProps) {
           <p className="font-display font-black uppercase tracking-tight text-xl m-0 mb-3">
             Where this is right now
           </p>
-          <p className="text-liberation-neutral-300 m-0 text-base leading-relaxed max-w-[60ch]">
-            Apparel, Compass journal reservations and donations are live now. Membership opens on 28 December. Courses open with the first cohort. We mark each surface honestly so you know what's ready and what's promised.
-          </p>
+          <ul className="text-liberation-neutral-300 m-0 pl-0 list-none text-base leading-relaxed max-w-[60ch] space-y-2">
+            <li><strong className="text-white">Live now:</strong> Joseph Beam Day tickets, apparel, donations.</li>
+            <li><strong className="text-white">Reservations open:</strong> the Ivor&rsquo;s Compass journal. We print when 30 of us are in.</li>
+            <li><strong className="text-white">Opens Monday 28 December:</strong> membership. Tell us now and we&rsquo;ll email you that day.</li>
+            <li><strong className="text-white">In the works:</strong> courses, with the first cohort.</li>
+          </ul>
+          <p className="text-liberation-neutral-400 mt-4 mb-0 text-sm max-w-[60ch]">We mark each part of the shop honestly, so you know what&rsquo;s ready and what&rsquo;s promised.</p>
         </section>
 
         {/* FOOT */}
