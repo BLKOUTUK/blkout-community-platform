@@ -108,6 +108,8 @@ const POOL: Dest[] = [
   { name: 'Lambeth', platform: 'Local', line: 'Brixton, Clapham, Vauxhall, Streatham', href: 'https://events.blkoutuk.com/lambeth/', quiet: true },
   // shared footer
   { name: 'BLKOUT Heroes', platform: 'Comic', line: 'an interactive Afrofuturist comic', href: 'https://oomf.blkoutuk.com/', quiet: true },
+  // The 10s start page
+  { name: 'The 10s', platform: 'Game', line: 'the house that YOU built', href: 'https://the10s.blkoutuk.com', quiet: true },
   // shared footer
   { name: 'Year One', platform: 'Report', line: 'our annual report', href: '/year-one', quiet: true },
   // Mental health page
