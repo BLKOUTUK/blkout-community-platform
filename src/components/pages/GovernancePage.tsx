@@ -489,9 +489,9 @@ const GovernancePage: React.FC = () => {
                 <li className="flex items-start"><span className="text-[#d4af37] mr-3">&mdash;</span>Shape platform direction</li>
                 <li className="flex items-start"><span className="text-[#d4af37] mr-3">&mdash;</span>Priority access to events and resources</li>
               </ul>
-              <button className="w-full px-6 py-3 bg-[#d4af37] text-[#1a1a2e] font-bold uppercase tracking-wide hover:bg-[#e5c349] transition-colors">
+              <a href="https://commons.blkoutuk.com/join" className="block text-center w-full px-6 py-3 bg-[#d4af37] text-[#1a1a2e] font-bold uppercase tracking-wide hover:bg-[#e5c349] transition-colors">
                 Apply for Membership
-              </button>
+              </a>
             </div>
 
             <div className="bg-[#252547] p-8 border-t-4 border-[#d4af37]">
