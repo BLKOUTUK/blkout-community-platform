@@ -346,12 +346,12 @@ export default function ShopPage({ onAskIvor }: ShopPageProps) {
           <SectionHeader
             roman="III · Become"
             name="Membership."
-            pitch="BLKOUT is a co-operative: our members own it, one member, one vote. Membership opens on Joseph Beam Day, Monday 28 December 2026."
+            pitch="BLKOUT is a co-operative: our members own it, one member, one vote. Membership is open."
           />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-4 mt-8">
             {[
               { roman: 'I', price: '£10', name: 'To join', brief: 'Paid when you join. One member, one vote.' },
-              { roman: 'II', price: '£10 /yr', name: 'Subscription', brief: 'Your first £10 within three months: £20 in your first three months, then £10 a year.' },
+              { roman: 'II', price: '£10 /yr', name: 'Subscription', brief: 'Your first £10 is paid when you join, so it’s £20 to start, then £10 a year.' },
               { roman: 'III', price: '£20 in kind', name: 'Time instead of money', brief: 'Time, skills or something the collective can use, agreed with two of our directors.' },
             ].map((t) => (
               <a
@@ -368,7 +368,7 @@ export default function ShopPage({ onAskIvor }: ShopPageProps) {
               </a>
             ))}
           </div>
-          <CTA href="https://commons.blkoutuk.com/join?from=shop" label="Tell me when it opens →" primary />
+          <CTA href="https://commons.blkoutuk.com/join?from=shop" label="Join BLKOUT →" primary />
           <p className="font-disrupt italic text-sm text-liberation-neutral-500 mt-6 max-w-[60ch]">
             You need to be 16 or over. Everyone we admit by 31 January 2027 is a First Wave member.
           </p>
@@ -485,11 +485,10 @@ export default function ShopPage({ onAskIvor }: ShopPageProps) {
           <p className="font-display font-black uppercase tracking-tight text-xl m-0 mb-3">
             Where this is right now
           </p>
-          <p className="font-mono text-xs tracking-[0.2em] uppercase text-liberation-neutral-400 mt-0 mb-4">Updated Friday 4 December 2026</p>
+          <p className="font-mono text-xs tracking-[0.2em] uppercase text-liberation-neutral-400 mt-0 mb-4">Updated Tuesday 29 December 2026</p>
           <ul className="text-liberation-neutral-300 m-0 pl-0 list-none text-base leading-relaxed max-w-[60ch] space-y-2">
-            <li><strong className="text-white">Live now:</strong> Joseph Beam Day tickets, apparel, donations.</li>
+            <li><strong className="text-white">Live now:</strong> membership, apparel, donations.</li>
             <li><strong className="text-white">Reservations open:</strong> the Ivor&rsquo;s Compass journal. We print when 30 of us are in.</li>
-            <li><strong className="text-white">Opens Monday 28 December:</strong> membership. Tell us now and we&rsquo;ll email you that day.</li>
             <li><strong className="text-white">In the works:</strong> courses, with the first cohort.</li>
           </ul>
           <p className="text-liberation-neutral-400 mt-4 mb-0 text-sm max-w-[60ch]">We mark each part of the shop honestly, so you know what&rsquo;s ready and what&rsquo;s promised.</p>

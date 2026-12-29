@@ -891,13 +891,10 @@ const ActClose: React.FC<{ reduced: boolean; answer: string | null }> = ({ reduc
                 </span>
               </a>
               <div className="ms-door ms-door--soon">
-                <span className="ms-door__label">
-                  Become a member
-                  <span className="ms-door__tag">Coming soon</span>
-                </span>
+                <span className="ms-door__label">Become a member</span>
                 <span className="ms-door__sub">{'Community-owned. One member, one vote.'}</span>
-                <a className="ms-door__link" href="/governance">
-                  How membership will work
+                <a className="ms-door__link" href="https://commons.blkoutuk.com/join">
+                  Join now
                 </a>
               </div>
             </div>

@@ -4,7 +4,7 @@
   "note": "Homepage tickertape. Refresh with each newsletter edition (blkout-newsletter skill). Items past their 'until' date drop off by themselves.",
   "items": [
     { "title": "Pull up a chair: Joseph Beam Day, Monday 28 December, Croydon", "label": "Beam Day", "href": "https://www.zeffy.com/en-GB/ticketing/a-day-in-the-life-joseph-beam-day--2026?utm_source=ticker&utm_medium=web&utm_campaign=december-2026", "until": "2026-12-28" },
-    { "title": "Membership from Beam Day, 28 December: £10 to join, First Wave to 31 January", "label": "Membership", "href": "https://commons.blkoutuk.com/join", "until": "2027-01-31" },
+    { "title": "Membership is open: £20 for your first year, First Wave to 31 January", "label": "Membership", "href": "https://commons.blkoutuk.com/join", "until": "2027-01-31" },
     { "title": "The 10s: make a character, give him four moves, walk him down the runway", "label": "Game", "href": "https://the10s.blkoutuk.com" },
     { "title": "BLKOUT Local reaches Birmingham", "label": "Local", "href": "https://events.blkoutuk.com/birmingham/" },
     { "title": "BLKOUT's Year One, in our directors' own words", "label": "Year One", "href": "https://blkoutuk.com/year-one" },
